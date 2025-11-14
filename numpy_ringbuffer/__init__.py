@@ -53,7 +53,9 @@ class RingBuffer(Sequence):
 		return len(self) == self._capacity
 
 	# numpy compatibility
-	def __array__(self):
+	def __array__(self, copy=True):
+		if not copy:
+			raise ValueError("Cannot create a numpy array without copying. Pass copy=True.")
 		return self._unwrap()
 
 	@property
